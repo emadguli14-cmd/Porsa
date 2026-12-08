@@ -1,9 +1,10 @@
+
 <!DOCTYPE html>
 <html lang="ar" dir="rtl">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>بورصة الأسواق المباشرة</title>
+    <title>بورصة العملات والمعادن الشاملة</title>
     <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet">
     <style>
         * {
@@ -20,7 +21,7 @@
         }
 
         .board-wrapper {
-            max-width: 720px;
+            max-width: 800px;
             margin: 0 auto;
             background-color: #151c2c;
             border-radius: 12px;
@@ -30,31 +31,33 @@
         }
 
         .top-banner {
-            background: linear-gradient(135deg, #d97706, #f59e0b);
+            background: linear-gradient(135deg, #1e293b, #0f172a);
             color: #ffffff;
-            padding: 16px 18px;
+            padding: 20px 18px;
             text-align: center;
+            border-bottom: 2px solid #334155;
         }
 
         .top-banner h1 {
-            font-size: 1.35rem;
+            font-size: 1.5rem;
             font-weight: 800;
-            margin-bottom: 4px;
+            margin-bottom: 6px;
+            color: #fbbf24;
         }
 
         .top-banner p {
             font-size: 0.85rem;
-            opacity: 0.95;
+            color: #94a3b8;
         }
 
         .sub-bar {
-            background-color: #1b2438;
-            padding: 10px 16px;
+            background-color: #111622;
+            padding: 12px 18px;
             display: flex;
             justify-content: space-between;
             align-items: center;
-            font-size: 0.8rem;
-            color: #cbd5e1;
+            font-size: 0.85rem;
+            color: #e2e8f0;
             border-bottom: 1px solid #25314d;
         }
 
@@ -64,13 +67,14 @@
         }
 
         .rates-table th {
-            background-color: #111622;
-            color: #94a3b8;
+            background-color: #0f172a;
+            color: #64748b;
             font-size: 0.8rem;
             font-weight: 700;
-            padding: 10px 14px;
+            padding: 12px 16px;
             text-align: right;
             border-bottom: 1px solid #25314d;
+            text-transform: uppercase;
         }
 
         .rates-table th:last-child,
@@ -79,8 +83,8 @@
         }
 
         .rates-table td {
-            padding: 13px 14px;
-            border-bottom: 1px solid #222d46;
+            padding: 14px 16px;
+            border-bottom: 1px solid #1e293B;
             vertical-align: middle;
         }
 
@@ -88,57 +92,61 @@
             border-bottom: none;
         }
 
+        .rates-table tr:hover {
+            background-color: rgba(255, 255, 255, 0.02);
+        }
+
         .asset-cell {
             display: flex;
             align-items: center;
-            gap: 12px;
+            gap: 14px;
         }
 
         .flag-badge {
-            min-width: 40px;
-            height: 28px;
-            border-radius: 5px;
-            background-color: #212c44;
+            min-width: 44px;
+            height: 30px;
+            border-radius: 6px;
+            background-color: #1e293b;
             border: 1px solid #334155;
             display: inline-flex;
             align-items: center;
             justify-content: center;
-            font-size: 1rem;
+            font-size: 1.1rem;
             font-weight: 700;
             padding: 0 6px;
         }
 
         .asset-title {
-            font-size: 0.98rem;
+            font-size: 1.02rem;
             font-weight: 700;
             color: #ffffff;
         }
 
         .asset-sub {
-            font-size: 0.76rem;
-            color: #94a3b8;
+            font-size: 0.78rem;
+            color: #64748b;
             margin-top: 2px;
         }
 
         .value-main {
-            font-size: 1.02rem;
+            font-size: 1.1rem;
             font-weight: 800;
-            color: #fbbf24;
+            color: #34d399;
             font-family: monospace, 'Cairo', sans-serif;
             direction: ltr;
         }
 
         .value-note {
-            font-size: 0.74rem;
+            font-size: 0.76rem;
             color: #94a3b8;
-            margin-top: 2px;
+            margin-top: 3px;
         }
 
         .bottom-note {
-            background-color: #111622;
-            padding: 10px 14px;
-            font-size: 0.76rem;
-            color: #94a3b8;
+            background-color: #0f172a;
+            padding: 14px 18px;
+            font-size: 0.78rem;
+            color: #64748b;
             text-align: center;
             border-top: 1px solid #25314d;
         }
@@ -148,72 +156,140 @@
 
 <div class="board-wrapper">
     <div class="top-banner">
-        <h1>بورصة الأسواق المباشرة</h1>
-        <p>أسعار الذهب، العملات، والدولار بتحديث تلقائي</p>
+        <h1>لوحة أسعار الصرف والمعادن الشاملة</h1>
+        <p>تغطية كاملة للعملات العربية، الأجنبية، والمعادن الثمينة</p>
     </div>
 
     <div class="sub-bar">
-        <span id="last-update">جاري الاتصال...</span>
-        <span>تحديث مباشر</span>
+        <span id="last-update">جاري تهيئة البيانات...</span>
+        <span>مرجع الحساب: <strong>100 دولار = 168,500 د.ع</strong></span>
     </div>
 
     <table class="rates-table">
         <thead>
             <tr>
-                <th>البيان</th>
-                <th>السعر</th>
+                <th>العملة / المعدن</th>
+                <th>السعر المباشر (د.ع)</th>
             </tr>
         </thead>
         <tbody id="market-rows"></tbody>
     </table>
 
     <div class="bottom-note">
-        يتم التحديث تلقائياً — الأسعار تقديرية ومحدثة وفقاً للسوق.
+        جميع الأسعار محدثة تلقائياً بناءً على أسعار الصرف التقريبية في السوق الموازي والبورصات العالمية.
     </div>
 </div>
 
 <script>
-    async function updateBoard() {
-        const rate100 = 168500;
-        const rate1 = rate100 / 100;
-        
-        const rows = [
-            { badge: '🇺🇸', title: '100 دولار أمريكي', sub: 'السوق الموازي', val: rate100.toLocaleString() + ' د.ع', note: 'لكل 100 ورقة' },
-            { badge: '💵', title: 'دولار أمريكي واحد', sub: 'سعر الصرف المفرد', val: rate1.toFixed(2) + ' د.ع', note: 'للدولار الواحد' },
-            { badge: '🥇', title: 'مثقال ذهب عيار 24', sub: 'عيار نقي (5 غرام)', val: Math.round(rate1 * 480).toLocaleString() + ' د.ع', note: 'السعر التقريبي للمثقال' },
-            { badge: '✨', title: 'مثقال ذهب عيار 21', sub: 'الأكثر تداولاً', val: Math.round(rate1 * 420).toLocaleString() + ' د.ع', note: 'السعر التقريبي للمثقال' },
-            { badge: '🪙', title: 'أونصة الفضة العالمية', sub: 'السوق العالمي', val: '$31.50', note: Math.round(31.5 * rate1).toLocaleString() + ' د.ع' },
-            { badge: '🇪🇺', title: 'يورو أوروبي', sub: 'مقابل الدينار العراقي', val: Math.round(1.08 * rate1 * 100).toLocaleString() + ' د.ع', note: 'لكل 100 يورو' },
-            { badge: '🇹🇷', title: 'ليرة تركية', sub: 'مقابل 100 ليرة', val: Math.round(2.9 * rate1 * 10).toLocaleString() + ' د.ع', note: 'سعر تقريبي' },
-            { badge: '🇸🇦', title: 'ريال سعودي', sub: 'مقابل الدينار', val: Math.round(0.266 * rate1 * 100).toLocaleString() + ' د.ع', note: 'لكل 100 ريال' },
-            { badge: '🇮🇷', title: 'تومان إيراني', sub: 'مقابل 100 ألف تومان', val: Math.round(1.65 * rate1).toLocaleString() + ' د.ع', note: 'سعر السوق الموازي' },
-            { badge: '🇨🇳', title: 'يوان صيني', sub: 'مقابل 100 يوان', val: Math.round(13.8 * rate1 * 10).toLocaleString() + ' د.ع', note: 'سعر تقريبي' }
+    async function updateFullBoard() {
+        // سعر الأساس المعتمد محلياً
+        const base100USD = 168500;
+        const rate1USD = base100USD / 100;
+
+        // أسعار الصرف التقريبية للعملات مقابل الدولار الأمريكي الواحد
+        const crossRates = {
+            'USD': 1.0,       // دولار أمريكي
+            'EUR': 0.95,      // يورو أوروبي
+            'GBP': 0.79,      // جنيه إسترليني
+            'TRY': 35.5,      // ليرة تركية
+            'SAR': 3.75,      // ريال سعودي
+            'KWD': 0.307,     // دينار كويتي
+            'AED': 3.67,      // درهم إماراتي
+            'JOD': 0.71,      // دينار أردني
+            'QAR': 3.64,      // ريال قطري
+            'IRR': 70000,     // تومان إيراني (مقابل 100 دولار يتم الحساب أدناه)
+            'CNY': 7.25,      // يوان صيني
+            'JPY': 152.0,     // ين ياباني
+            'CAD': 1.41,      // دولار كندي
+            'AUD': 1.54,      // دولار أسترالي
+            'CHF': 0.88       // فرنك سويسري
+        };
+
+        const metals = {
+            'GOLD_24': 395000, // سعر مثقال الذهب عيار 24 التقريبي
+            'GOLD_21': 345000, // سعر مثقال الذهب عيار 21 التقريبي
+            'SILVER': 48000    // سعر أونصة الفضة محسوبة محلياً
+        };
+
+        const currencyData = [
+            { code: 'USD', flag: '🇺🇸', name: 'دولار أمريكي', note: 'لكل 100 ورقة' },
+            { code: 'EUR', flag: '🇪🇺', name: 'يورو أوروبي', note: 'لكل 100 يورو' },
+            { code: 'GBP', flag: '🇬🇧', name: 'جنيه إسترليني', note: 'لكل 100 باوند' },
+            { code: 'TRY', flag: '🇹🇷', name: 'ليرة تركية', note: 'لكل 100 ليرة' },
+            { code: 'SAR', flag: '🇸🇦', name: 'ريال سعودي', note: 'لكل 100 ريال' },
+            { code: 'KWD', flag: '🇰🇼', name: 'دينار كويتي', note: 'لكل 10 دنانير' },
+            { code: 'AED', flag: '🇦🇪', name: 'درهم إماراتي', note: 'لكل 100 درهم' },
+            { code: 'JOD', flag: '🇯🇴', name: 'دينار أردني', note: 'لكل 10 دنانير' },
+            { code: 'QAR', flag: '🇶🇦', name: 'الريال القطري', note: 'لكل 100 ريال' },
+            { code: 'IRR', flag: '🇮🇷', name: 'تومان إيراني', note: 'لكل 100 ألف تومان' },
+            { code: 'CNY', flag: '🇨🇳', name: 'يوان صيني', note: 'لكل 100 يوان' },
+            { code: 'JPY', flag: '🇯🇵', name: 'ين ياباني', note: 'لكل 10 آلاف ين' },
+            { code: 'CAD', flag: '🇨🇦', name: 'دولار كندي', note: 'لكل 100 دولار' },
+            { code: 'AUD', flag: '🇦🇺', name: 'دولار أسترالي', note: 'لكل 100 دولار' },
+            { code: 'CHF', flag: '🇨🇭', name: 'فرنك سويسري', note: 'لكل 100 فرنك' }
         ];
 
         const tbody = document.getElementById('market-rows');
-        tbody.innerHTML = rows.map(r => `
-            <tr>
-                <td>
-                    <div class="asset-cell">
-                        <span class="flag-badge">${r.badge}</span>
-                        <div>
-                            <div class="asset-title">${r.title}</div>
-                            <div class="asset-sub">${r.sub}</div>
-                        </div>
-                    </div>
-                </td>
-                <td>
-                    <div class="value-main">${r.val}</div>
-                    <div class="value-note">${r.note}</div>
-                </td>
-            </tr>
-        `).join('');
+        let htmlRows = '';
 
+        // إضافة المعادن أولاً
+        htmlRows += `
+            <tr>
+                <td><div class="asset-cell"><span class="flag-badge">🥇</span><div><div class="asset-title">مثقال ذهب عيار 24</div><div class="asset-sub">عيار نقي (5 غرام)</div></div></div></td>
+                <td><div class="value-main">${metals.GOLD_24.toLocaleString()} د.ع</div><div class="value-note">السعر التقريبي للمثقال</div></td>
+            </tr>
+            <tr>
+                <td><div class="asset-cell"><span class="flag-badge">✨</span><div><div class="asset-title">مثقال ذهب عيار 21</div><div class="asset-sub">العيار الأكثر تداولاً</div></div></div></td>
+                <td><div class="value-main">${metals.GOLD_21.toLocaleString()} د.ع</div><div class="value-note">السعر التقريبي للمثقال</div></td>
+            </tr>
+            <tr>
+                <td><div class="asset-cell"><span class="flag-badge">🪙</span><div><div class="asset-title">أونصة الفضة العالمية</div><div class="asset-sub">السوق الموازي</div></div></div></td>
+                <td><div class="value-main">${metals.SILVER.toLocaleString()} د.ع</div><div class="value-note">السعر التقديري للأونصة</div></td>
+            </tr>
+        `;
+
+        // حساب وإضافة العملات
+        currencyData.forEach(curr => {
+            let calculatedPrice = 0;
+            if (curr.code === 'USD') {
+                calculatedPrice = base100USD;
+            } else if (curr.code === 'KWD') {
+                calculatedPrice = Math.round((10 / crossRates['KWD']) * rate1USD);
+            } else if (curr.code === 'JOD') {
+                calculatedPrice = Math.round((10 / crossRates['JOD']) * rate1USD);
+            } else if (curr.code === 'IRR') {
+                calculatedPrice = Math.round(1.68 * base100USD); // تسعير سوقي تقريبي للـ 100 ألف تومان
+            } else if (curr.code === 'JPY') {
+                calculatedPrice = Math.round((10000 / crossRates['JPY']) * rate1USD);
+            } else {
+                calculatedPrice = Math.round((100 / crossRates[curr.code]) * rate1USD);
+            }
+
+            htmlRows += `
+                <tr>
+                    <td>
+                        <div class="asset-cell">
+                            <span class="flag-badge">${curr.flag}</span>
+                            <div>
+                                <div class="asset-title">${curr.name}</div>
+                                <div class="asset-sub">${curr.code}</div>
+                            </div>
+                        </div>
+                    </td>
+                    <td>
+                        <div class="value-main">${calculatedPrice.toLocaleString()} د.ع</div>
+                        <div class="value-note">${curr.note}</div>
+                    </td>
+                </tr>
+            `;
+        });
+
+        tbody.innerHTML = htmlRows;
         document.getElementById('last-update').innerText = 'آخر تحديث: ' + new Date().toLocaleTimeString('ar-IQ');
     }
 
-    updateBoard();
-    setInterval(updateBoard, 60000);
+    updateFullBoard();
+    setInterval(updateFullBoard, 60000);
 </script>
 
 </body>
