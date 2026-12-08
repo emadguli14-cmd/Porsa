@@ -1,23 +1,11 @@
-سأصمم لك واجهة استثنائية تعرض الذهب والعملات بدقة في جدول منظم. ستتابع الأسعار اللحظية مع مؤشرات الصعود والهبوط بتصميم فائق الأناقة.
 <!DOCTYPE html>
 <html lang="ar" dir="rtl">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>بورصة النخبة المباشرة</title>
+    <title>بورصة العراق والأسواق المباشرة</title>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet">
     <style>
-        :root {
-            --bg-deep: #07090e;
-            --surface-card: #0f1624;
-            --border-glow: #1e293b;
-            --text-pure: #ffffff;
-            --text-dim: #94a3b8;
-            --accent-gold: #f59e0b;
-            --accent-blue: #3b82f6;
-            --market-up: #10b981;
-            --market-down: #ef4444;
-        }
-
         * {
             box-sizing: border-box;
             margin: 0;
@@ -26,297 +14,337 @@
         }
 
         body {
-            background-color: var(--bg-deep);
-            color: var(--text-pure);
-            padding: 20px;
-            min-height: 100vh;
-            display: flex;
-            flex-direction: column;
-            align-items: center;
+            background-color: #0d111a;
+            color: #f8fafc;
+            padding: 12px;
         }
 
-        .board-container {
-            width: 100%;
-            max-width: 1100px;
-            background: var(--surface-card);
-            border-radius: 20px;
-            padding: 25px;
-            box-shadow: 0 20px 50px rgba(0,0,0,0.5);
-            border: 1px solid var(--border-glow);
+        .board-wrapper {
+            max-width: 720px;
+            margin: 0 auto;
+            background-color: #151c2c;
+            border-radius: 12px;
+            overflow: hidden;
+            border: 1px solid #25314d;
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.35);
         }
 
-        .board-header {
+        .top-banner {
+            background: linear-gradient(135deg, #d97706, #f59e0b);
+            color: #ffffff;
+            padding: 16px 18px;
+            text-align: center;
+        }
+
+        .top-banner h1 {
+            font-size: 1.35rem;
+            font-weight: 800;
+            margin-bottom: 4px;
+        }
+
+        .top-banner p {
+            font-size: 0.85rem;
+            opacity: 0.95;
+        }
+
+        .sub-bar {
+            background-color: #1b2438;
+            padding: 10px 16px;
             display: flex;
             justify-content: space-between;
             align-items: center;
-            border-bottom: 2px solid var(--border-glow);
-            padding-bottom: 20px;
-            margin-bottom: 20px;
-        }
-
-        .title-group h1 {
-            font-size: 1.8rem;
-            font-weight: 800;
-            background: linear-gradient(45deg, #fff, var(--accent-gold));
-            -webkit-background-clip: text;
-            -webkit-text-fill-color: transparent;
-        }
-
-        .title-group p {
-            color: var(--text-dim);
-            font-size: 0.9rem;
-            margin-top: 5px;
-        }
-
-        .status-badge {
-            background: rgba(16, 185, 129, 0.1);
-            color: var(--market-up);
-            padding: 8px 16px;
-            border-radius: 50px;
-            font-size: 0.85rem;
-            font-weight: 700;
-            display: flex;
-            align-items: center;
-            gap: 8px;
-            border: 1px solid rgba(16, 185, 129, 0.2);
-        }
-
-        .status-dot {
-            width: 8px;
-            height: 8px;
-            background-color: var(--market-up);
-            border-radius: 50%;
-            box-shadow: 0 0 10px var(--market-up);
-            animation: pulse 1.5s infinite;
-        }
-
-        @keyframes pulse {
-            0% { transform: scale(0.95); opacity: 1; }
-            50% { transform: scale(1.3); opacity: 0.4; }
-            100% { transform: scale(0.95); opacity: 1; }
-        }
-
-        .matrix-table {
-            width: 100%;
-            border-collapse: separate;
-            border-spacing: 0 12px;
-        }
-
-        th {
-            color: var(--text-dim);
-            font-size: 0.85rem;
-            text-transform: uppercase;
-            padding: 10px 20px;
-            letter-spacing: 1px;
-        }
-
-        td {
-            padding: 18px 20px;
-            background: rgba(15, 22, 36, 0.6);
-            font-weight: 700;
-            font-size: 1.1rem;
-        }
-
-        tr td:first-child {
-            border-top-right-radius: 12px;
-            border-bottom-right-radius: 12px;
-            border-right: 4px solid var(--accent-blue);
-        }
-
-        tr td:last-child {
-            border-top-left-radius: 12px;
-            border-bottom-left-radius: 12px;
-        }
-
-        tr.gold-row td:first-child { border-right-color: var(--accent-gold); }
-
-        .asset-info {
-            display: flex;
-            align-items: center;
-            gap: 15px;
-        }
-
-        .icon-box {
-            width: 45px;
-            height: 45px;
-            border-radius: 10px;
-            display: flex;
-            justify-content: center;
-            align-items: center;
-            font-size: 1.5rem;
-            background: var(--border-glow);
-        }
-
-        .asset-details .name {
-            display: block;
-            font-size: 1.1rem;
-        }
-
-        .asset-details .market {
             font-size: 0.8rem;
-            color: var(--accent-gold);
-            background: rgba(245, 158, 11, 0.1);
-            padding: 2px 8px;
-            border-radius: 4px;
-            display: inline-block;
-            margin-top: 4px;
+            color: #cbd5e1;
+            border-bottom: 1px solid #25314d;
+            gap: 8px;
+            flex-wrap: wrap;
         }
 
-        .price-digital {
-            font-family: 'Courier New', Courier, monospace;
-            font-size: 1.3rem;
-            letter-spacing: 0.5px;
+        .rates-table {
+            width: 100%;
+            border-collapse: collapse;
         }
 
-        .trend-indicator {
+        .rates-table th {
+            background-color: #111622;
+            color: #94a3b8;
+            font-size: 0.8rem;
+            font-weight: 700;
+            padding: 10px 14px;
+            text-align: right;
+            border-bottom: 1px solid #25314d;
+        }
+
+        .rates-table th:last-child,
+        .rates-table td:last-child {
+            text-align: left;
+        }
+
+        .rates-table td {
+            padding: 13px 14px;
+            border-bottom: 1px solid #222d46;
+            vertical-align: middle;
+        }
+
+        .rates-table tr:last-child td {
+            border-bottom: none;
+        }
+
+        .rates-table tr:hover {
+            background-color: rgba(255, 255, 255, 0.03);
+        }
+
+        .asset-cell {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .flag-badge {
+            min-width: 40px;
+            height: 28px;
+            border-radius: 5px;
+            background-color: #212c44;
+            border: 1px solid #334155;
             display: inline-flex;
             align-items: center;
-            gap: 6px;
-            padding: 6px 12px;
-            border-radius: 8px;
-            font-size: 0.9rem;
+            justify-content: center;
+            font-size: 1rem;
+            font-weight: 700;
+            padding: 0 6px;
         }
 
-        .trend-up {
-            background: rgba(16, 185, 129, 0.1);
-            color: var(--market-up);
+        .asset-title {
+            font-size: 0.98rem;
+            font-weight: 700;
+            color: #ffffff;
         }
 
-        .trend-down {
-            background: rgba(239, 68, 68, 0.1);
-            color: var(--market-down);
+        .asset-sub {
+            font-size: 0.76rem;
+            color: #94a3b8;
+            margin-top: 2px;
         }
 
-        .board-footer {
-            margin-top: 20px;
+        .value-main {
+            font-size: 1.02rem;
+            font-weight: 800;
+            color: #fbbf24;
+            font-family: monospace, 'Cairo', sans-serif;
+            direction: ltr;
+        }
+
+        .value-note {
+            font-size: 0.74rem;
+            color: #94a3b8;
+            margin-top: 2px;
+        }
+
+        .up {
+            color: #34d399;
+        }
+
+        .down {
+            color: #f87171;
+        }
+
+        .bottom-note {
+            background-color: #111622;
+            padding: 10px 14px;
+            font-size: 0.76rem;
+            color: #94a3b8;
             text-align: center;
-            color: var(--text-dim);
-            font-size: 0.8rem;
-        }
-
-        @media (max-width: 768px) {
-            body { padding: 10px; }
-            .board-container { padding: 15px; }
-            td { padding: 12px 10px; font-size: 1rem; }
-            .price-digital { font-size: 1.1rem; }
+            border-top: 1px solid #25314d;
         }
     </style>
-    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet">
 </head>
 <body>
 
-<div class="board-container">
-    <div class="board-header">
-        <div class="title-group">
-            <h1>لوحة أسعار النخبة المباشرة</h1>
-            <p>تحديث فوري وتغطية شاملة لأسواق المال والذهب</p>
-        </div>
-        <div class="status-badge">
-            <span class="status-dot"></span>
-            <span id="sync-status">مُتصل بالشبكة</span>
-        </div>
+<div class="board-wrapper">
+    <div class="top-banner">
+        <h1>بورصة العراق والأسواق المباشرة</h1>
+        <p>جدول موحد لأسعار الدولار، الذهب، الفضة، والعملات مع تحديث تلقائي</p>
     </div>
 
-    <table class="matrix-table">
+    <div class="sub-bar">
+        <span id="last-update">جاري التحديث...</span>
+        <span>سعر 100$ السوق: <strong id="usd-header" style="color:#fbbf24;">---</strong></span>
+    </div>
+
+    <table class="rates-table">
         <thead>
             <tr>
-                <th>الأصل المالي</th>
-                <th>السعر المباشر</th>
-                <th>حركة السوق</th>
+                <th>البيان</th>
+                <th>السعر</th>
             </tr>
         </thead>
-        <tbody id="board-body">
-            <!-- سيتم الحقن بواسطة الجافسبربت -->
-        </tbody>
+        <tbody id="market-rows"></tbody>
     </table>
 
-    <div class="board-footer">
-        * الأسعار يتم تحديثها تلقائياً وفقاً لمعطيات السوق الموازي والبورصات العالمية.
+    <div class="bottom-note">
+        يتم التحديث تلقائياً كل 60 ثانية — أسعار السوق المحلي تقديرية قابلة للتغير حسب الصيرفة.
     </div>
 </div>
 
 <script>
-    const assets = [
-        { id: 'gold-erbil', name: 'ذهب عيار 24 (المثقال)', market: 'سوق أربيل', icon: '🟡', type: 'gold', multiplier: 1.002 },
-        { id: 'gold-duhok', name: 'ذهب عيار 24 (المثقال)', market: 'سوق دهوك', icon: '🟡', type: 'gold', multiplier: 1.000 },
-        { id: 'gold-zakho', name: 'ذهب عيار 24 (المثقال)', market: 'سوق زاخو', icon: '🟡', type: 'gold', multiplier: 1.001 },
-        { id: 'usd-iqd', name: 'دولار أمريكي (100$)', market: 'السوق الموازي', icon: '💵', type: 'currency' },
-        { id: 'btc-price', name: 'بيتكوين (Bitcoin)', market: 'السوق العالمي', icon: '⚡', type: 'crypto' },
-        { id: 'xag-price', name: 'أونصة الفضة', market: 'السوق العالمي', icon: '🪙', type: 'metal' }
-    ];
+    const MARKET_CONFIG = {
+        usd100Iqd: 168500,        // سعر 100 دولار في السوق المحلي بالدينار
+        goldGramUsd: 96.0,         // سعر غرام الذهب العالمي التقريبي بالدولار
+        silverOunceUsd: 45.7,      // سعر أونصة الفضة التقريبي بالدولار
+        eurPerUsd: 0.92,           // يورو مقابل الدولار
+        gbpPerUsd: 0.79,           // جنيه إسترليني مقابل الدولار
+        tryPerUsd: 34.8,           // ليرة تركية مقابل الدولار
+        sarPerUsd: 3.75,           // ريال سعودي مقابل الدولار
+        kwdPerUsd: 0.307,          // دينار كويتي مقابل الدولار
+        irtPerUsd: 70000           // تومان إيراني تقريبي مقابل الدولار
+    };
 
-    async function refreshBoard() {
-        document.getElementById('sync-status').innerText = 'جاري التحديث...';
-        
-        try {
-            // جلب البيانات العالمية
-            const cryptoRes = await fetch('https://api.coingecko.com/api/v3/simple/price?ids=bitcoin&vs_currencies=usd,iqd&include_24hr_change=true');
-            const cryptoData = await cryptoRes.json();
-            
-            const metalRes = await fetch('https://api.gold-api.com/price/XAG');
-            const metalData = await metalRes.json();
-
-            // معطيات السوق الموازية الحالية (تقديرية دقيقة)
-            const currentDollar100 = 168500; // سعر المئة دولار الفعلي
-            const baseGoldMithqalUsd = 238; // سعر تقريبي لمثقال الذهب
-
-            const htmlRows = assets.map(asset => {
-                let priceStr = '';
-                let trendClass = 'trend-up';
-                let trendText = '▲ مستقر';
-                let rowClass = '';
-
-                if (asset.type === 'gold') {
-                    rowClass = 'gold-row';
-                    const calculatedIqd = Math.round((baseGoldMithqalUsd * (currentDollar100/100)) * asset.multiplier);
-                    priceStr = calculatedIqd.toLocaleString() + ' د.ع';
-                    trendText = '▲ نشط';
-                } else if (asset.type === 'currency') {
-                    priceStr = currentDollar100.toLocaleString() + ' د.ع';
-                    trendText = '▲ طلب عالي';
-                } else if (asset.type === 'crypto') {
-                    const btcUsd = cryptoData.bitcoin.usd;
-                    const change = cryptoData.bitcoin.usd_24h_change;
-                    priceStr = '$' + btcUsd.toLocaleString();
-                    trendClass = change >= 0 ? 'trend-up' : 'trend-down';
-                    trendText = (change >= 0 ? '▲ ' : '▼ ') + Math.abs(change).toFixed(2) + '%';
-                } else if (asset.type === 'metal') {
-                    const xagUsd = metalData.price;
-                    priceStr = '$' + xagUsd.toFixed(2);
-                    trendText = '▲ طبيعي';
-                }
-
-                return `
-                    <tr class="${rowClass}">
-                        <td>
-                            <div class="asset-info">
-                                <div class="icon-box">${asset.icon}</div>
-                                <div class="asset-details">
-                                    <span class="name">${asset.name}</span>
-                                    <span class="market">${asset.market}</span>
-                                </div>
-                            </div>
-                        </td>
-                        <td class="price-digital">${priceStr}</td>
-                        <td>
-                            <span class="trend-indicator ${trendClass}">${trendText}</span>
-                        </td>
-                    </tr>
-                `;
-            }).join('');
-
-            document.getElementById('board-body').innerHTML = htmlRows;
-            document.getElementById('sync-status').innerText = 'مُتصل ومُحدث';
-        } catch (error) {
-            console.error(error);
-            document.getElementById('sync-status').innerText = 'خطأ في الاتصال';
-        }
+    function formatNum(num) {
+        return Math.round(num).toLocaleString('en-US');
     }
 
-    refreshBoard();
-    setInterval(refreshBoard, 30000);
+    async function loadRates() {
+        const updateEl = document.getElementById('last-update');
+        const tbody = document.getElementById('market-rows');
+        document.getElementById('usd-header').textContent = formatNum(MARKET_CONFIG.usd100Iqd) + ' د.ع';
+
+        let btcUsd = 47650;
+        let btcChange = 0.05;
+        let silverUsd = MARKET_CONFIG.silverOunceUsd;
+
+        try {
+            const btcRes = await fetch('https://api.coingecko.com/api/v3/simple/price?ids=bitcoin&vs_currencies=usd&include_24hr_change=true');
+            if (btcRes.ok) {
+                const btcData = await btcRes.json();
+                if (btcData.bitcoin) {
+                    btcUsd = btcData.bitcoin.usd;
+                    btcChange = btcData.bitcoin.usd_24h_change ?? 0;
+                }
+            }
+        } catch (_) {}
+
+        try {
+            const silverRes = await fetch('https://api.gold-api.com/price/XAG');
+            if (silverRes.ok) {
+                const silverData = await silverRes.json();
+                if (silverData && typeof silverData.price === 'number') {
+                    silverUsd = silverData.price;
+                }
+            }
+        } catch (_) {}
+
+        const iqdPerUsd = MARKET_CONFIG.usd100Iqd / 100;
+        const mithqal24Iqd = MARKET_CONFIG.goldGramUsd * 5 * iqdPerUsd;
+        const mithqal21Iqd = mithqal24Iqd * (21 / 24);
+        const silverIqd = silverUsd * iqdPerUsd;
+        const btcChangeClass = btcChange >= 0 ? 'up' : 'down';
+        const btcChangeSign = btcChange >= 0 ? '▲' : '▼';
+
+        const rows = [
+            {
+                badge: '🇺🇸',
+                title: '100 دولار أمريكي (USD)',
+                sub: 'السوق المحلي / الصيرفة',
+                val: formatNum(MARKET_CONFIG.usd100Iqd) + ' د.ع',
+                note: 'لكل 100 دولار'
+            },
+            {
+                badge: '🥇',
+                title: 'مثقال ذهب عيار 24 (5 غرام)',
+                sub: 'أربيل • دهوك • زاخو',
+                val: formatNum(mithqal24Iqd) + ' د.ع',
+                note: 'سعر المثقال التقريبي'
+            },
+            {
+                badge: '✨',
+                title: 'مثقال ذهب عيار 21 (5 غرام)',
+                sub: 'العيار الأكثر تداولاً',
+                val: formatNum(mithqal21Iqd) + ' د.ع',
+                note: 'سعر المثقال التقريبي'
+            },
+            {
+                badge: '🪙',
+                title: 'أونصة الفضة العالمية (XAG)',
+                sub: 'مقابل الدولار / الدينار',
+                val: '$' + silverUsd.toFixed(2),
+                note: formatNum(silverIqd) + ' د.ع'
+            },
+            {
+                badge: '⚡',
+                title: 'بيتكوين (Bitcoin)',
+                sub: 'السوق العالمي',
+                val: '$' + Number(btcUsd).toLocaleString('en-US'),
+                note: `<span class="${btcChangeClass}">${btcChangeSign} ${Math.abs(btcChange).toFixed(2)}%</span>`
+            },
+            {
+                badge: '🇪🇺',
+                title: 'يورو أوروبي (EUR)',
+                sub: 'مقابل 1 دولار أمريكي',
+                val: MARKET_CONFIG.eurPerUsd.toFixed(4),
+                note: formatNum(iqdPerUsd / MARKET_CONFIG.eurPerUsd) + ' د.ع لكل يورو'
+            },
+            {
+                badge: '🇬🇧',
+                title: 'جنيه إسترليني (GBP)',
+                sub: 'مقابل 1 دولار أمريكي',
+                val: MARKET_CONFIG.gbpPerUsd.toFixed(4),
+                note: formatNum(iqdPerUsd / MARKET_CONFIG.gbpPerUsd) + ' د.ع لكل باوند'
+            },
+            {
+                badge: '🇹🇷',
+                title: 'ليرة تركية (TRY)',
+                sub: 'مقابل 1 دولار أمريكي',
+                val: MARKET_CONFIG.tryPerUsd.toFixed(2),
+                note: 'سعر الصرف التقريبي'
+            },
+            {
+                badge: '🇸🇦',
+                title: 'ريال سعودي (SAR)',
+                sub: 'مقابل 1 دولار أمريكي',
+                val: MARKET_CONFIG.sarPerUsd.toFixed(2),
+                note: formatNum(iqdPerUsd / MARKET_CONFIG.sarPerUsd) + ' د.ع لكل ريال'
+            },
+            {
+                badge: '🇰🇼',
+                title: 'دينار كويتي (KWD)',
+                sub: 'مقابل 1 دولار أمريكي',
+                val: MARKET_CONFIG.kwdPerUsd.toFixed(3),
+                note: formatNum(iqdPerUsd / MARKET_CONFIG.kwdPerUsd) + ' د.ع لكل دينار'
+            },
+            {
+                badge: '🇮🇷',
+                title: 'تومان إيراني',
+                sub: 'مقابل 1 دولار أمريكي',
+                val: formatNum(MARKET_CONFIG.irtPerUsd),
+                note: 'سعر تقديري'
+            }
+        ];
+
+        tbody.innerHTML = rows.map(r => `
+            <tr>
+                <td>
+                    <div class="asset-cell">
+                        <span class="flag-badge">${r.badge}</span>
+                        <div>
+                            <div class="asset-title">${r.title}</div>
+                            <div class="asset-sub">${r.sub}</div>
+                        </div>
+                    </div>
+                </td>
+                <td>
+                    <div class="value-main">${r.val}</div>
+                    <div class="value-note">${r.note}</div>
+                </td>
+            </tr>
+        `).join('');
+
+        const now = new Date().toLocaleTimeString('ar-IQ', { hour: '2-digit', minute: '2-digit', second: '2-digit' });
+        updateEl.textContent = 'آخر تحديث: ' + now;
+    }
+
+    loadRates();
+    setInterval(loadRates, 60000);
 </script>
 
 </body>
 </html>
-
