@@ -1,0 +1,626 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>بورصة الذهب والعملات | العراق</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg-dark: #0b0f19;
+      --card-bg: #131b2e;
+      --card-border: #1e293b;
+      --text-main: #f8fafc;
+      --text-muted: #94a3b8;
+      --gold: #fbbf24;
+      --silver: #cbd5e1;
+      --green: #10b981;
+      --red: #ef4444;
+      --accent: #3b82f6;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: 'Cairo', sans-serif;
+    }
+
+    body {
+      background-color: var(--bg-dark);
+      color: var(--text-main);
+      padding: 20px 15px 50px;
+      line-height: 1.6;
+    }
+
+    .container {
+      max-width: 1100px;
+      margin: 0 auto;
+    }
+
+    header {
+      text-align: center;
+      margin-bottom: 30px;
+      padding: 25px 15px;
+      background: linear-gradient(135deg, #162038 0%, #0f172a 100%);
+      border: 1px solid var(--card-border);
+      border-radius: 16px;
+      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.3);
+    }
+
+    header h1 {
+      font-size: 1.8rem;
+      font-weight: 800;
+      background: linear-gradient(to left, #fbbf24, #f59e0b, #fff);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      margin-bottom: 8px;
+    }
+
+    .status-bar {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 0.85rem;
+      color: var(--text-muted);
+      background: rgba(255, 255, 255, 0.05);
+      padding: 5px 14px;
+      border-radius: 20px;
+    }
+
+    .dot {
+      width: 8px;
+      height: 8px;
+      background-color: var(--green);
+      border-radius: 50%;
+      box-shadow: 0 0 8px var(--green);
+      animation: pulse 1.5s infinite;
+    }
+
+    @keyframes pulse {
+      0%, 100% { opacity: 1; }
+      50% { opacity: 0.4; }
+    }
+
+    /* البطاقات الرئيسية */
+    .grid-cards {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 16px;
+      margin-bottom: 25px;
+    }
+
+    .card {
+      background: var(--card-bg);
+      border: 1px solid var(--card-border);
+      border-radius: 14px;
+      padding: 20px;
+      position: relative;
+      overflow: hidden;
+      transition: transform 0.2s ease, border-color 0.2s ease;
+    }
+
+    .card:hover {
+      transform: translateY(-3px);
+      border-color: rgba(255, 255, 255, 0.15);
+    }
+
+    .card.iqd { border-top: 4px solid var(--green); }
+    .card.gold { border-top: 4px solid var(--gold); }
+    .card.silver { border-top: 4px solid var(--silver); }
+    .card.eur { border-top: 4px solid var(--accent); }
+
+    .card-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 12px;
+    }
+
+    .card-title {
+      font-size: 1rem;
+      font-weight: 700;
+      color: var(--text-muted);
+    }
+
+    .badge {
+      font-size: 0.75rem;
+      font-weight: 700;
+      padding: 3px 8px;
+      border-radius: 6px;
+      background: rgba(255, 255, 255, 0.08);
+    }
+
+    .price-main {
+      font-size: 1.65rem;
+      font-weight: 800;
+      margin-bottom: 6px;
+      direction: ltr;
+      text-align: right;
+    }
+
+    .card.gold .price-main { color: var(--gold); }
+    .card.silver .price-main { color: var(--silver); }
+    .card.iqd .price-main { color: var(--green); }
+    .card.eur .price-main { color: #60a5fa; }
+
+    .price-sub {
+      font-size: 0.85rem;
+      color: var(--text-muted);
+    }
+
+    /* قسم جدول أسعار الذهب في العراق */
+    .section-box {
+      background: var(--card-bg);
+      border: 1px solid var(--card-border);
+      border-radius: 14px;
+      padding: 20px;
+      margin-bottom: 25px;
+    }
+
+    .section-header {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 18px;
+      border-bottom: 1px solid var(--card-border);
+      padding-bottom: 12px;
+    }
+
+    .section-header h2 {
+      font-size: 1.2rem;
+      font-weight: 700;
+    }
+
+    .iqd-control {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      background: #0b0f19;
+      padding: 6px 12px;
+      border-radius: 8px;
+      border: 1px solid var(--card-border);
+    }
+
+    .iqd-control label {
+      font-size: 0.85rem;
+      color: var(--text-muted);
+    }
+
+    .iqd-control input {
+      width: 100px;
+      background: transparent;
+      border: none;
+      color: var(--green);
+      font-weight: 700;
+      font-size: 0.95rem;
+      text-align: center;
+      outline: none;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+    }
+
+    th, td {
+      padding: 12px 10px;
+      text-align: right;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+    }
+
+    th {
+      color: var(--text-muted);
+      font-size: 0.85rem;
+      font-weight: 600;
+    }
+
+    td {
+      font-size: 0.95rem;
+      font-weight: 600;
+    }
+
+    tr:last-child td {
+      border-bottom: none;
+    }
+
+    .search-input {
+      background: #0b0f19;
+      border: 1px solid var(--card-border);
+      color: var(--text-main);
+      padding: 8px 14px;
+      border-radius: 8px;
+      font-size: 0.9rem;
+      width: 240px;
+      outline: none;
+    }
+
+    .search-input:focus {
+      border-color: var(--accent);
+    }
+
+    /* حاسبة التحويل السريعة */
+    .converter-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+      gap: 12px;
+      align-items: end;
+    }
+
+    .input-group label {
+      display: block;
+      font-size: 0.85rem;
+      color: var(--text-muted);
+      margin-bottom: 6px;
+    }
+
+    .input-group input, .input-group select {
+      width: 100%;
+      background: #0b0f19;
+      border: 1px solid var(--card-border);
+      color: var(--text-main);
+      padding: 10px 12px;
+      border-radius: 8px;
+      font-size: 0.95rem;
+      outline: none;
+    }
+
+    .convert-result {
+      background: rgba(16, 185, 129, 0.1);
+      border: 1px solid rgba(16, 185, 129, 0.3);
+      color: var(--green);
+      padding: 10px 14px;
+      border-radius: 8px;
+      font-weight: 800;
+      font-size: 1.05rem;
+      text-align: center;
+    }
+
+    footer {
+      text-align: center;
+      font-size: 0.8rem;
+      color: var(--text-muted);
+      margin-top: 20px;
+    }
+  </style>
+</head>
+<body>
+
+<div class="container">
+  <header>
+    <h1>بورصة الذهب والفضة وأسعار العملات</h1>
+    <div class="status-bar">
+      <span class="dot"></span>
+      <span id="last-update">جاري جلب الأسعار المباشرة...</span>
+    </div>
+  </header>
+
+  <!-- البطاقات الرئيسية -->
+  <div class="grid-cards">
+    <!-- الدولار مقابل الدينار العراقي -->
+    <div class="card iqd">
+      <div class="card-header">
+        <span class="card-title">100 دولار أمريكي (السوق الموازي)</span>
+        <span class="badge">USD / IQD</span>
+      </div>
+      <div class="price-main" id="usd-iqd-100">150,000 د.ع</div>
+      <div class="price-sub" id="usd-iqd-official">السعر الرسمي: 132,000 د.ع</div>
+    </div>
+
+    <!-- أونصة الذهب -->
+    <div class="card gold">
+      <div class="card-header">
+        <span class="card-title">أونصة الذهب العالمي</span>
+        <span class="badge">XAU / USD</span>
+      </div>
+      <div class="price-main" id="gold-ounce">$0.00</div>
+      <div class="price-sub" id="gold-mithqal-21">مثقال عيار 21: 0 د.ع</div>
+    </div>
+
+    <!-- أونصة الفضة -->
+    <div class="card silver">
+      <div class="card-header">
+        <span class="card-title">أونصة الفضة العالمي</span>
+        <span class="badge">XAG / USD</span>
+      </div>
+      <div class="price-main" id="silver-ounce">$0.00</div>
+      <div class="price-sub" id="silver-gram">سعر الغرام: $0.00</div>
+    </div>
+
+    <!-- اليورو مقابل الدولار والدينار -->
+    <div class="card eur">
+      <div class="card-header">
+        <span class="card-title">اليورو الأوروبي</span>
+        <span class="badge">EUR</span>
+      </div>
+      <div class="price-main" id="eur-usd">$0.00</div>
+      <div class="price-sub" id="eur-iqd">100 يورو = 0 د.ع</div>
+    </div>
+  </div>
+
+  <!-- قسم أسعار الذهب في العراق -->
+  <div class="section-box">
+    <div class="section-header">
+      <h2>أسعار الذهب في العراق (حسب سعر صرف السوق)</h2>
+      <div class="iqd-control">
+        <label for="market-rate">سعر 100$ (د.ع):</label>
+        <input type="number" id="market-rate" value="150000" step="250" oninput="recalculateAll()" />
+      </div>
+    </div>
+    <table>
+      <thead>
+        <tr>
+          <th>العيار / الوحدة</th>
+          <th>السعر بالدولار ($)</th>
+          <th>السعر بالدينار العراقي (د.ع)</th>
+        </tr>
+      </thead>
+      <tbody id="gold-table-body">
+        <tr><td colspan="3">جاري الحساب...</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <!-- حاسبة العملات -->
+  <div class="section-box">
+    <div class="section-header">
+      <h2>محول العملات الفوري</h2>
+    </div>
+    <div class="converter-grid">
+      <div class="input-group">
+        <label>المبلغ</label>
+        <input type="number" id="conv-amount" value="100" oninput="convertCurrency()" />
+      </div>
+      <div class="input-group">
+        <label>من عملة</label>
+        <select id="conv-from" onchange="convertCurrency()"></select>
+      </div>
+      <div class="input-group">
+        <label>إلى عملة</label>
+        <select id="conv-to" onchange="convertCurrency()"></select>
+      </div>
+      <div class="convert-result" id="conv-result">0.00</div>
+    </div>
+  </div>
+
+  <!-- جدول جميع العملات -->
+  <div class="section-box">
+    <div class="section-header">
+      <h2>أسعار جميع العملات العالمية والعربية</h2>
+      <input type="text" id="currency-search" class="search-input" placeholder="ابحث باسم العملة أو الرمز (مثال: EUR, TRY)..." onkeyup="filterCurrencies()" />
+    </div>
+    <table>
+      <thead>
+        <tr>
+          <th>العملة</th>
+          <th>الرمز</th>
+          <th>سعر 1 دولار ($)</th>
+          <th>قيمة 1 وحدة بالدينار العراقي (د.ع)</th>
+        </tr>
+      </thead>
+      <tbody id="currencies-table-body">
+        <tr><td colspan="4">جاري تحميل قائمة العملات...</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <footer>
+    يتم تحديث أسعار الذهب والعملات العالمية تلقائياً. يمكنك تعديل سعر صرف 100$ في الأعلى لمطابقة بورصة بغداد وأربيل لحظياً.
+  </footer>
+</div>
+
+<script>
+  const currencyNamesAr = {
+    USD: "الدولار الأمريكي",
+    EUR: "اليورو الأوروبي",
+    GBP: "الجنيه الإسترليني",
+    IQD: "الدينار العراقي (رسمي)",
+    TRY: "الليرة التركية",
+    AED: "الدرهم الإماراتي",
+    SAR: "الريال السعودي",
+    KWD: "الدينار الكويتي",
+    JOD: "الدينار الأردني",
+    QAR: "الريال القطري",
+    BHD: "الدينار البحريني",
+    OMR: "الريال العماني",
+    EGP: "الجنيه المصري",
+    SYP: "الليرة السورية",
+    LBP: "اللبنانية",
+    IRR: "الريال الإيراني",
+    JPY: "الين الياباني",
+    CHF: "الفرنك السويسري",
+    CAD: "الدولار الكندي",
+    AUD: "الدولار الأسترالي",
+    CNY: "اليوان الصيني",
+    RUB: "الروبل الروسي",
+    INR: "الروبية الهندية",
+    SEK: "الكرونة السويدية",
+    NOK: "الكرونة النرويجية",
+    KRW: "الوون الكوري الجنوبي",
+    BRL: "الريال البرازيلي"
+  };
+
+  let globalRates = {};
+  let goldOuncePrice = 0;
+  let silverOuncePrice = 0;
+
+  // جلب بيانات العملات والذهب
+  async function fetchMarketData() {
+    try {
+      // 1. جلب أسعار العملات مقابل الدولار
+      const ratesRes = await fetch('https://open.er-api.com/v6/latest/USD');
+      const ratesData = await ratesRes.json();
+      if (ratesData && ratesData.rates) {
+        globalRates = ratesData.rates;
+      }
+
+      // 2. جلب أسعار الذهب والفضة (XAU و XAG)
+      const metalsRes = await fetch('https://cdn.jsdelivr.net/npm/@fawazahmed0/currency-api@latest/v1/currencies/usd.json');
+      const metalsData = await metalsRes.json();
+      if (metalsData && metalsData.usd) {
+        if (metalsData.usd.xau) goldOuncePrice = 1 / metalsData.usd.xau;
+        if (metalsData.usd.xag) silverOuncePrice = 1 / metalsData.usd.xag;
+      }
+
+      populateConverterSelects();
+      recalculateAll();
+
+      const now = new Date();
+      document.getElementById('last-update').textContent = `آخر تحديث مباشر: ${now.toLocaleTimeString('ar-IQ')}`;
+    } catch (error) {
+      document.getElementById('last-update').textContent = 'تعذر الاتصال بالخادم، تحقق من الإنترنت.';
+      console.error(error);
+    }
+  }
+
+  function formatNumber(num, decimals = 2) {
+    return Number(num).toLocaleString('en-US', {
+      minimumFractionDigits: decimals,
+      maximumFractionDigits: decimals
+    });
+  }
+
+  function recalculateAll() {
+    const market100Usd = parseFloat(document.getElementById('market-rate').value) || 150000;
+    const iqdPerUsd = market100Usd / 100;
+
+    // تحديث بطاقة الدولار والدينار
+    document.getElementById('usd-iqd-100').textContent = `${formatNumber(market100Usd, 0)} د.ع`;
+    const official100 = (globalRates.IQD || 1310) * 100;
+    document.getElementById('usd-iqd-official').textContent = `السعر الرسمي: ${formatNumber(official100, 0)} د.ع`;
+
+    // تحديث بطاقة الذهب
+    const goldGram24Usd = goldOuncePrice / 31.1034768;
+    const goldGram21Usd = goldGram24Usd * (21 / 24);
+    const goldMithqal21Iqd = (goldGram21Usd * 5) * iqdPerUsd; // المثقال العراقي = 5 غرام
+
+    document.getElementById('gold-ounce').textContent = `$${formatNumber(goldOuncePrice, 2)}`;
+    document.getElementById('gold-mithqal-21').textContent = `مثقال عيار 21: ${formatNumber(goldMithqal21Iqd, 0)} د.ع`;
+
+    // تحديث بطاقة الفضة
+    const silverGramUsd = silverOuncePrice / 31.1034768;
+    document.getElementById('silver-ounce').textContent = `$${formatNumber(silverOuncePrice, 2)}`;
+    document.getElementById('silver-gram').textContent = `سعر الغرام: $${formatNumber(silverGramUsd, 2)} (${formatNumber(silverGramUsd * iqdPerUsd, 0)} د.ع)`;
+
+    // تحديث بطاقة اليورو
+    if (globalRates.EUR) {
+      const eurToUsd = 1 / globalRates.EUR;
+      const eur100Iqd = (eurToUsd * 100) * iqdPerUsd;
+      document.getElementById('eur-usd').textContent = `$${formatNumber(eurToUsd, 3)}`;
+      document.getElementById('eur-iqd').textContent = `100 يورو = ${formatNumber(eur100Iqd, 0)} د.ع`;
+    }
+
+    renderGoldTable(goldGram24Usd, iqdPerUsd);
+    renderCurrenciesTable(iqdPerUsd);
+    convertCurrency();
+  }
+
+  function renderGoldTable(gram24Usd, iqdPerUsd) {
+    const items = [
+      { name: "مثقال ذهب عيار 21 (5 غرام - القياسي بالعراق)", usd: gram24Usd * (21 / 24) * 5 },
+      { name: "مثقال ذهب عيار 18 (5 غرام)", usd: gram24Usd * (18 / 24) * 5 },
+      { name: "غرام ذهب عيار 24 (نقي)", usd: gram24Usd },
+      { name: "غرام ذهب عيار 22", usd: gram24Usd * (22 / 24) },
+      { name: "غرام ذهب عيار 21", usd: gram24Usd * (21 / 24) },
+      { name: "غرام ذهب عيار 18", usd: gram24Usd * (18 / 24) }
+    ];
+
+    const tbody = document.getElementById('gold-table-body');
+    tbody.innerHTML = items.map(item => `
+      <tr>
+        <td>${item.name}</td>
+        <td style="color: var(--gold); direction: ltr; text-align: right;">$${formatNumber(item.usd, 2)}</td>
+        <td style="color: var(--green);">${formatNumber(item.usd * iqdPerUsd, 0)} د.ع</td>
+      </tr>
+    `).join('');
+  }
+
+  function renderCurrenciesTable(iqdPerUsd) {
+    const tbody = document.getElementById('currencies-table-body');
+    const priority = ["USD", "EUR", "GBP", "TRY", "AED", "SAR", "KWD", "JOD", "QAR", "BHD", "OMR", "EGP", "CHF", "CAD", "AUD", "JPY", "CNY"];
+    const allCodes = Object.keys(globalRates);
+    const sortedCodes = [...new Set([...priority.filter(c => allCodes.includes(c)), ...allCodes])];
+
+    tbody.innerHTML = sortedCodes.map(code => {
+      const rate = globalRates[code];
+      const name = currencyNamesAr[code] || code;
+      // إذا كانت العملة دينار عراقي نعرض سعر السوق الموازي
+      const valueInIqd = code === 'IQD' ? iqdPerUsd : (1 / rate) * iqdPerUsd;
+
+      return `
+        <tr class="currency-row" data-search="${code.toLowerCase()} ${name}">
+          <td>${name}</td>
+          <td><span class="badge">${code}</span></td>
+          <td style="direction: ltr; text-align: right;">${formatNumber(rate, rate < 10 ? 4 : 2)}</td>
+          <td style="color: var(--green);">${formatNumber(valueInIqd, valueInIqd < 10 ? 3 : 0)} د.ع</td>
+        </tr>
+      `;
+    }).join('');
+  }
+
+  function filterCurrencies() {
+    const query = document.getElementById('currency-search').value.toLowerCase().trim();
+    const rows = document.querySelectorAll('.currency-row');
+    rows.forEach(row => {
+      const text = row.getAttribute('data-search').toLowerCase();
+      row.style.display = text.includes(query) ? '' : 'none';
+    });
+  }
+
+  function populateConverterSelects() {
+    const fromSelect = document.getElementById('conv-from');
+    const toSelect = document.getElementById('conv-to');
+    if (fromSelect.options.length > 0) return;
+
+    const codes = Object.keys(globalRates);
+    // إضافة خيار الدينار الموازي في المحول
+    const optionsHtml = `<option value="IQD_MARKET">الدينار العراقي (سوق موازي)</option>` +
+      codes.map(code => `<option value="${code}">${code} - ${currencyNamesAr[code] || code}</option>`).join('');
+
+    fromSelect.innerHTML = optionsHtml;
+    toSelect.innerHTML = optionsHtml;
+
+    fromSelect.value = 'USD';
+    toSelect.value = 'IQD_MARKET';
+  }
+
+  function convertCurrency() {
+    const amount = parseFloat(document.getElementById('conv-amount').value) || 0;
+    const from = document.getElementById('conv-from').value;
+    const to = document.getElementById('conv-to').value;
+    const market100Usd = parseFloat(document.getElementById('market-rate').value) || 150000;
+    const iqdMarketRate = market100Usd / 100;
+
+    if (!globalRates.USD) return;
+
+    // تحويل المبلغ أولاً إلى دولار أمريكي
+    let amountInUsd = 0;
+    if (from === 'IQD_MARKET') {
+      amountInUsd = amount / iqdMarketRate;
+    } else {
+      amountInUsd = amount / globalRates[from];
+    }
+
+    // تحويل من دولار أمريكي إلى العملة المطلوبة
+    let finalAmount = 0;
+    if (to === 'IQD_MARKET') {
+      finalAmount = amountInUsd * iqdMarketRate;
+    } else {
+      finalAmount = amountInUsd * globalRates[to];
+    }
+
+    const label = to === 'IQD_MARKET' ? 'د.ع' : to;
+    document.getElementById('conv-result').textContent = `${formatNumber(finalAmount, finalAmount > 100 ? 0 : 2)} ${label}`;
+  }
+
+  // تشغيل الجلب عند فتح الصفحة وتحديثه كل دقيقة
+  fetchMarketData();
+  setInterval(fetchMarketData, 60000);
+</script>
+
+</body>
+</html>
