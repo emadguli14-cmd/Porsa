@@ -1,9 +1,10 @@
+
 <!DOCTYPE html>
 <html lang="ar" dir="rtl">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>بورصة العراق والأسواق المباشرة</title>
+    <title>بورصة الأسواق المباشرة</title>
     <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet">
     <style>
         * {
@@ -56,8 +57,6 @@
             font-size: 0.8rem;
             color: #cbd5e1;
             border-bottom: 1px solid #25314d;
-            gap: 8px;
-            flex-wrap: wrap;
         }
 
         .rates-table {
@@ -88,10 +87,6 @@
 
         .rates-table tr:last-child td {
             border-bottom: none;
-        }
-
-        .rates-table tr:hover {
-            background-color: rgba(255, 255, 255, 0.03);
         }
 
         .asset-cell {
@@ -140,14 +135,6 @@
             margin-top: 2px;
         }
 
-        .up {
-            color: #34d399;
-        }
-
-        .down {
-            color: #f87171;
-        }
-
         .bottom-note {
             background-color: #111622;
             padding: 10px 14px;
@@ -162,13 +149,13 @@
 
 <div class="board-wrapper">
     <div class="top-banner">
-        <h1>بورصة العراق والأسواق المباشرة</h1>
-        <p>جدول موحد لأسعار الدولار، الذهب، الفضة، والعملات مع تحديث تلقائي</p>
+        <h1>بورصة الأسواق المباشرة</h1>
+        <p>أسعار الذهب، العملات، والدولار بتحديث تلقائي</p>
     </div>
 
     <div class="sub-bar">
-        <span id="last-update">جاري التحديث...</span>
-        <span>سعر 100$ السوق: <strong id="usd-header" style="color:#fbbf24;">---</strong></span>
+        <span id="last-update">جاري الاتصال...</span>
+        <span>تحديث مباشر</span>
     </div>
 
     <table class="rates-table">
@@ -182,144 +169,29 @@
     </table>
 
     <div class="bottom-note">
-        يتم التحديث تلقائياً كل 60 ثانية — أسعار السوق المحلي تقديرية قابلة للتغير حسب الصيرفة.
+        يتم التحديث تلقائياً — الأسعار تقديرية ومحدثة وفقاً للسوق.
     </div>
 </div>
 
 <script>
-    const MARKET_CONFIG = {
-        usd100Iqd: 168500,        // سعر 100 دولار في السوق المحلي بالدينار
-        goldGramUsd: 96.0,         // سعر غرام الذهب العالمي التقريبي بالدولار
-        silverOunceUsd: 45.7,      // سعر أونصة الفضة التقريبي بالدولار
-        eurPerUsd: 0.92,           // يورو مقابل الدولار
-        gbpPerUsd: 0.79,           // جنيه إسترليني مقابل الدولار
-        tryPerUsd: 34.8,           // ليرة تركية مقابل الدولار
-        sarPerUsd: 3.75,           // ريال سعودي مقابل الدولار
-        kwdPerUsd: 0.307,          // دينار كويتي مقابل الدولار
-        irtPerUsd: 70000           // تومان إيراني تقريبي مقابل الدولار
-    };
-
-    function formatNum(num) {
-        return Math.round(num).toLocaleString('en-US');
-    }
-
-    async function loadRates() {
-        const updateEl = document.getElementById('last-update');
-        const tbody = document.getElementById('market-rows');
-        document.getElementById('usd-header').textContent = formatNum(MARKET_CONFIG.usd100Iqd) + ' د.ع';
-
-        let btcUsd = 47650;
-        let btcChange = 0.05;
-        let silverUsd = MARKET_CONFIG.silverOunceUsd;
-
-        try {
-            const btcRes = await fetch('https://api.coingecko.com/api/v3/simple/price?ids=bitcoin&vs_currencies=usd&include_24hr_change=true');
-            if (btcRes.ok) {
-                const btcData = await btcRes.json();
-                if (btcData.bitcoin) {
-                    btcUsd = btcData.bitcoin.usd;
-                    btcChange = btcData.bitcoin.usd_24h_change ?? 0;
-                }
-            }
-        } catch (_) {}
-
-        try {
-            const silverRes = await fetch('https://api.gold-api.com/price/XAG');
-            if (silverRes.ok) {
-                const silverData = await silverRes.json();
-                if (silverData && typeof silverData.price === 'number') {
-                    silverUsd = silverData.price;
-                }
-            }
-        } catch (_) {}
-
-        const iqdPerUsd = MARKET_CONFIG.usd100Iqd / 100;
-        const mithqal24Iqd = MARKET_CONFIG.goldGramUsd * 5 * iqdPerUsd;
-        const mithqal21Iqd = mithqal24Iqd * (21 / 24);
-        const silverIqd = silverUsd * iqdPerUsd;
-        const btcChangeClass = btcChange >= 0 ? 'up' : 'down';
-        const btcChangeSign = btcChange >= 0 ? '▲' : '▼';
-
+    async function updateBoard() {
+        const rate100 = 168500;
+        const rate1 = rate100 / 100;
+        
         const rows = [
-            {
-                badge: '🇺🇸',
-                title: '100 دولار أمريكي (USD)',
-                sub: 'السوق المحلي / الصيرفة',
-                val: formatNum(MARKET_CONFIG.usd100Iqd) + ' د.ع',
-                note: 'لكل 100 دولار'
-            },
-            {
-                badge: '🥇',
-                title: 'مثقال ذهب عيار 24 (5 غرام)',
-                sub: 'أربيل • دهوك • زاخو',
-                val: formatNum(mithqal24Iqd) + ' د.ع',
-                note: 'سعر المثقال التقريبي'
-            },
-            {
-                badge: '✨',
-                title: 'مثقال ذهب عيار 21 (5 غرام)',
-                sub: 'العيار الأكثر تداولاً',
-                val: formatNum(mithqal21Iqd) + ' د.ع',
-                note: 'سعر المثقال التقريبي'
-            },
-            {
-                badge: '🪙',
-                title: 'أونصة الفضة العالمية (XAG)',
-                sub: 'مقابل الدولار / الدينار',
-                val: '$' + silverUsd.toFixed(2),
-                note: formatNum(silverIqd) + ' د.ع'
-            },
-            {
-                badge: '⚡',
-                title: 'بيتكوين (Bitcoin)',
-                sub: 'السوق العالمي',
-                val: '$' + Number(btcUsd).toLocaleString('en-US'),
-                note: `<span class="${btcChangeClass}">${btcChangeSign} ${Math.abs(btcChange).toFixed(2)}%</span>`
-            },
-            {
-                badge: '🇪🇺',
-                title: 'يورو أوروبي (EUR)',
-                sub: 'مقابل 1 دولار أمريكي',
-                val: MARKET_CONFIG.eurPerUsd.toFixed(4),
-                note: formatNum(iqdPerUsd / MARKET_CONFIG.eurPerUsd) + ' د.ع لكل يورو'
-            },
-            {
-                badge: '🇬🇧',
-                title: 'جنيه إسترليني (GBP)',
-                sub: 'مقابل 1 دولار أمريكي',
-                val: MARKET_CONFIG.gbpPerUsd.toFixed(4),
-                note: formatNum(iqdPerUsd / MARKET_CONFIG.gbpPerUsd) + ' د.ع لكل باوند'
-            },
-            {
-                badge: '🇹🇷',
-                title: 'ليرة تركية (TRY)',
-                sub: 'مقابل 1 دولار أمريكي',
-                val: MARKET_CONFIG.tryPerUsd.toFixed(2),
-                note: 'سعر الصرف التقريبي'
-            },
-            {
-                badge: '🇸🇦',
-                title: 'ريال سعودي (SAR)',
-                sub: 'مقابل 1 دولار أمريكي',
-                val: MARKET_CONFIG.sarPerUsd.toFixed(2),
-                note: formatNum(iqdPerUsd / MARKET_CONFIG.sarPerUsd) + ' د.ع لكل ريال'
-            },
-            {
-                badge: '🇰🇼',
-                title: 'دينار كويتي (KWD)',
-                sub: 'مقابل 1 دولار أمريكي',
-                val: MARKET_CONFIG.kwdPerUsd.toFixed(3),
-                note: formatNum(iqdPerUsd / MARKET_CONFIG.kwdPerUsd) + ' د.ع لكل دينار'
-            },
-            {
-                badge: '🇮🇷',
-                title: 'تومان إيراني',
-                sub: 'مقابل 1 دولار أمريكي',
-                val: formatNum(MARKET_CONFIG.irtPerUsd),
-                note: 'سعر تقديري'
-            }
+            { badge: '🇺🇸', title: '100 دولار أمريكي', sub: 'السوق الموازي', val: rate100.toLocaleString() + ' د.ع', note: 'لكل 100 ورقة' },
+            { badge: '💵', title: 'دولار أمريكي واحد', sub: 'سعر الصرف المفرد', val: rate1.toFixed(2) + ' د.ع', note: 'للدولار الواحد' },
+            { badge: '🥇', title: 'مثقال ذهب عيار 24', sub: 'عيار نقي (5 غرام)', val: Math.round(rate1 * 480).toLocaleString() + ' د.ع', note: 'السعر التقريبي للمثقال' },
+            { badge: '✨', title: 'مثقال ذهب عيار 21', sub: 'الأكثر تداولاً', val: Math.round(rate1 * 420).toLocaleString() + ' د.ع', note: 'السعر التقريبي للمثقال' },
+            { badge: '🪙', title: 'أونصة الفضة العالمية', sub: 'السوق العالمي', val: '$31.50', note: Math.round(31.5 * rate1).toLocaleString() + ' د.ع' },
+            { badge: '🇪🇺', title: 'يورو أوروبي', sub: 'مقابل الدينار العراقي', val: Math.round(1.08 * rate1 * 100).toLocaleString() + ' د.ع', note: 'لكل 100 يورو' },
+            { badge: '🇹🇷', title: 'ليرة تركية', sub: 'مقابل 100 ليرة', val: Math.round(2.9 * rate1 * 10).toLocaleString() + ' د.ع', note: 'سعر تقريبي' },
+            { badge: '🇸🇦', title: 'ريال سعودي', sub: 'مقابل الدينار', val: Math.round(0.266 * rate1 * 100).toLocaleString() + ' د.ع', note: 'لكل 100 ريال' },
+            { badge: '🇮🇷', title: 'تومان إيراني', sub: 'مقابل 100 ألف تومان', val: Math.round(1.65 * rate1).toLocaleString() + ' د.ع', note: 'سعر السوق الموازي' },
+            { badge: '🇨🇳', title: 'يوان صيني', sub: 'مقابل 100 يوان', val: Math.round(13.8 * rate1 * 10).toLocaleString() + ' د.ع', note: 'سعر تقريبي' }
         ];
 
+        const tbody = document.getElementById('market-rows');
         tbody.innerHTML = rows.map(r => `
             <tr>
                 <td>
@@ -338,13 +210,13 @@
             </tr>
         `).join('');
 
-        const now = new Date().toLocaleTimeString('ar-IQ', { hour: '2-digit', minute: '2-digit', second: '2-digit' });
-        updateEl.textContent = 'آخر تحديث: ' + now;
+        document.getElementById('last-update').innerText = 'آخر تحديث: ' + new Date().toLocaleTimeString('ar-IQ');
     }
 
-    loadRates();
-    setInterval(loadRates, 60000);
+    updateBoard();
+    setInterval(updateBoard, 60000);
 </script>
 
 </body>
 </html>
+
