@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>بورصة الذهب والفضة والبيتكوين</title>
+<style>
+  * { box-sizing: border-box; }
+  body { margin: 0; font-family: Tahoma, Arial, sans-serif; background: #0f1419; color: #eee; }
+  header { padding: 20px; text-align: center; background: #1a222c; border-bottom: 2px solid #d4af37; }
+  header h1 { margin: 0 0 6px; color: #d4af37; font-size: 26px; }
+  #status { font-size: 13px; color: #9aa; }
+  .rate { margin: 14px auto; max-width: 900px; padding: 10px 16px; background: #1a222c; border-radius: 10px; text-align: center; font-size: 15px; }
+  .grid { max-width: 900px; margin: 0 auto; padding: 10px; display: grid; gap: 14px; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); }
+  .card { background: #1a222c; border-radius: 14px; padding: 18px; border-top: 4px solid #d4af37; }
+  .card.silver { border-top-color: #c0c0c0; }
+  .card.btc { border-top-color: #f7931a; }
+  .card h2 { margin: 0 0 12px; font-size: 20px; }
+  .row { display: flex; justify-content: space-between; padding: 8px 0; border-bottom: 1px solid #2a3440; font-size: 15px; }
+  .row:last-child { border-bottom: none; }
+  .row b { color: #fff; direction: ltr; }
+  .lbl { color: #9aa; }
+  button { display: block; margin: 20px auto; padding: 10px 28px; background: #d4af37; color: #000; border: none; border-radius: 8px; font-size: 16px; cursor: pointer; }
+  footer { text-align: center; color: #667; font-size: 12px; padding: 20px; }
+</style>
+</head>
+<body>
+<header>
+  <h1>📈 البورصة: ذهب وفضة وبيتكوين</h1>
+  <div id="status">جاري التحميل...</div>
+</header>
+
+<div class="rate" id="rate">سعر الدولار: ...</div>
+
+<div class="grid">
+  <div class="card" id="gold"><h2>🥇 الذهب</h2></div>
+  <div class="card silver" id="silver"><h2>🥈 الفضة</h2></div>
+  <div class="card btc" id="btc"><h2>₿ البيتكوين</h2></div>
+</div>
+
+<button onclick="load()">تحديث الأسعار</button>
+<footer>الأسعار للعلم فقط وقد تختلف عن أسعار السوق المحلي</footer>
+
+<script>
+// سعر الدولار بالدينار العراقي (غيّره حسب سعر السوق عندك إذا تريد)
+let IQD_PER_USD = 1310;
+const GRAMS_PER_OUNCE = 31.1035;
+
+const fmt = (n, d = 2) => Number(n).toLocaleString('en-US', { minimumFractionDigits: d, maximumFractionDigits: d });
+
+function metalCard(id, usdOunce) {
+  const usdGram = usdOunce / GRAMS_PER_OUNCE;
+  document.getElementById(id).innerHTML += `
+    <div class="row"><span class="lbl">الأونصة بالدولار</span><b>$${fmt(usdOunce)}</b></div>
+    <div class="row"><span class="lbl">الأونصة بالدينار</span><b>${fmt(usdOunce * IQD_PER_USD, 0)} د.ع</b></div>
+    <div class="row"><span class="lbl">الغرام بالدولار</span><b>$${fmt(usdGram)}</b></div>
+    <div class="row"><span class="lbl">الغرام بالدينار</span><b>${fmt(usdGram * IQD_PER_USD, 0)} د.ع</b></div>`;
+}
+
+async function load() {
+  const status = document.getElementById('status');
+  status.textContent = 'جاري التحديث...';
+  ['gold', 'silver', 'btc'].forEach(id => {
+    const t = { gold: '🥇 الذهب', silver: '🥈 الفضة', btc: '₿ البيتكوين' }[id];
+    document.getElementById(id).innerHTML = `<h2>${t}</h2>`;
+  });
+  try {
+    // سعر الدولار مقابل الدينار
+    try {
+      const fx = await (await fetch('https://open.er-api.com/v6/latest/USD')).json();
+      if (fx.rates && fx.rates.IQD) IQD_PER_USD = fx.rates.IQD;
+    } catch (e) {}
+    document.getElementById('rate').textContent = `الدولار الواحد = ${fmt(IQD_PER_USD, 0)} دينار عراقي`;
+
+    // الذهب والفضة
+    const [g, s] = await Promise.all([
+      fetch('https://api.gold-api.com/price/XAU').then(r => r.json()),
+      fetch('https://api.gold-api.com/price/XAG').then(r => r.json())
+    ]);
+    metalCard('gold', g.price);
+    metalCard('silver', s.price);
+
+    // البيتكوين
+    const b = await (await fetch('https://api.coingecko.com/api/v3/simple/price?ids=bitcoin&vs_currencies=usd&include_24hr_change=true')).json();
+    const usd = b.bitcoin.usd, ch = b.bitcoin.usd_24h_change;
+    document.getElementById('btc').innerHTML += `
+      <div class="row"><span class="lbl">السعر بالدولار</span><b>$${fmt(usd)}</b></div>
+      <div class="row"><span class="lbl">السعر بالدينار</span><b>${fmt(usd * IQD_PER_USD, 0)} د.ع</b></div>
+      <div class="row"><span class="lbl">التغيّر خلال 24 ساعة</span><b style="color:${ch >= 0 ? '#4caf50' : '#f44336'}">${ch >= 0 ? '+' : ''}${fmt(ch)}%</b></div>`;
+
+    status.textContent = 'آخر تحديث: ' + new Date().toLocaleTimeString('ar-IQ');
+  } catch (err) {
+    status.textContent = 'صار خطأ بجلب الأسعار، اضغط تحديث وجرب مرة ثانية';
+  }
+}
+
+load();
+setInterval(load, 60000); // تحديث تلقائي كل دقيقة
+</script>
+</body>
+</html>
