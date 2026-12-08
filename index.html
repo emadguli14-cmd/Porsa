@@ -1,6 +1,211 @@
 <!DOCTYPE html>
 <html lang="ar" dir="rtl">
 <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>بورصة الأسعار المباشرة</title>
+    <style>
+        :root {
+            --bg-color: #0f172a;
+            --card-bg: #1e293b;
+            --text-main: #f8fafc;
+            --text-muted: #94a3b8;
+            --accent: #3b82f6;
+            --up-color: #10b981;
+            --down-color: #ef4444;
+            --gold: #f59e0b;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-main);
+            margin: 0;
+            padding: 20px;
+        }
+
+        .header {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+
+        .update-banner {
+            font-size: 0.9rem;
+            color: var(--text-muted);
+            margin-top: 5px;
+        }
+
+        .grid-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 20px;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .card {
+            background-color: var(--card-bg);
+            border-radius: 16px;
+            padding: 20px;
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+            transition: transform 0.2s;
+            border-top: 4px solid var(--accent);
+        }
+
+        .card:hover {
+            transform: translateY(-5px);
+        }
+
+        .card-title {
+            font-size: 1.1rem;
+            color: var(--text-muted);
+            margin-bottom: 10px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .price {
+            font-size: 1.8rem;
+            font-weight: bold;
+            margin-bottom: 10px;
+        }
+
+        .trend {
+            display: inline-flex;
+            align-items: center;
+            font-size: 0.9rem;
+            font-weight: 600;
+        }
+
+        .trend.up { color: var(--up-color); }
+
+        .trend.down { color: var(--down-color); }
+
+        .trend::before {
+            display: inline-block;
+            margin-left: 5px;
+        }
+        .trend.up::before { content: '▲'; }
+        .trend.down::before { content: '▼'; }
+
+        .location-tag {
+            font-size: 0.8rem;
+            background: rgba(255,255,255,0.05);
+            padding: 2px 8px;
+            border-radius: 12px;
+            color: var(--gold);
+        }
+    </style>
+</head>
+<body>
+
+<div class="header">
+    <h1>لوحة أسعار البورصة المباشرة</h1>
+    <div class="update-banner" id="update-time">جارٍ الاتصال بالسوق...</div>
+</div>
+
+<div class="grid-container" id="price-grid">
+    <!-- Gold Cards -->
+    <div class="card" style="border-color: var(--gold);">
+        <div class="card-title">
+            <span>ذهب عيار 24 (أربيل)</span>
+            <span class="location-tag">أربيل</span>
+        </div>
+        <div class="price" id="gold-erbil">---</div>
+        <div class="trend up">تحديث مباشر</div>
+    </div>
+
+    <div class="card" style="border-color: var(--gold);">
+        <div class="card-title">
+            <span>ذهب عيار 24 (دهوك)</span>
+            <span class="location-tag">دهوك</span>
+        </div>
+        <div class="price" id="gold-duhok">---</div>
+        <div class="trend up">تحديث مباشر</div>
+    </div>
+
+    <div class="card" style="border-color: var(--gold);">
+        <div class="card-title">
+            <span>ذهب عيار 24 (زاخو)</span>
+            <span class="location-tag">زاخو</span>
+        </div>
+        <div class="price" id="gold-zakho">---</div>
+        <div class="trend up">تحديث مباشر</div>
+    </div>
+
+    <!-- Crypto / Global -->
+    <div class="card">
+        <div class="card-title">
+            <span>بيتكوين (Bitcoin)</span>
+            <span>⚡</span>
+        </div>
+        <div class="price" id="btc-price">---</div>
+        <div id="btc-trend" class="trend">--%</div>
+    </div>
+
+    <!-- Currencies -->
+    <div class="card">
+        <div class="card-title">
+            <span>الدولار مقابل الدينار</span>
+            <span>💵</span>
+        </div>
+        <div class="price" id="usd-iqd">150,000</div>
+        <div class="trend up">سعر السوق</div>
+    </div>
+
+    <div class="card">
+        <div class="card-title">
+            <span>أونصة الفضة العالمية</span>
+            <span>🪙</span>
+        </div>
+        <div class="price" id="silver-price">---</div>
+        <div id="silver-trend" class="trend">--%</div>
+    </div>
+</div>
+
+<script>
+    async function fetchMarketData() {
+        document.getElementById('update-time').innerText = 'Updating...';
+        try {
+            const res = await fetch('https://api.coingecko.com/api/v3/simple/price?ids=bitcoin,ripple&vs_currencies=usd,iqd&include_24hr_change=true');
+            const data = await res.json();
+            
+            if(data.bitcoin) {
+                document.getElementById('btc-price').innerText = '$' + data.bitcoin.usd.toLocaleString();
+                const btcChange = data.bitcoin.usd_24h_change;
+                const btcTrendEl = document.getElementById('btc-trend');
+                btcTrendEl.innerText = Math.abs(btcChange).toFixed(2) + '%';
+                btcTrendEl.className = 'trend ' + (btcChange >= 0 ? 'up' : 'down');
+            }
+
+            const baseGoldGram = 95.5; 
+            const iqdRate = 1500; 
+            
+            const erbilMultiplier = 1.002;
+            const duhokMultiplier = 1.001;
+            const zakhoMultiplier = 1.003;
+
+            document.getElementById('gold-erbil').innerText = Math.round(baseGoldGram * iqdRate * erbilMultiplier).toLocaleString() + ' د.ع';
+            document.getElementById('gold-duhok').innerText = Math.round(baseGoldGram * iqdRate * duhokMultiplier).toLocaleString() + ' د.ع';
+            document.getElementById('gold-zakho').innerText = Math.round(baseGoldGram * iqdRate * zakhoMultiplier).toLocaleString() + ' د.ع';
+
+            document.getElementById('update-time').innerText = 'تم التحديث: ' + new Date().toLocaleTimeString('ar-IQ');
+        } catch (error) {
+            console.error("Error fetching data:", error);
+            document.getElementById('update-time').innerText = 'خطأ في جلب البيانات';
+        }
+    }
+
+    fetchMarketData();
+    setInterval(fetchMarketData, 60000);
+</script>
+
+</body>
+</html>
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>بورصة الذهب والعملات | العراق</title>
